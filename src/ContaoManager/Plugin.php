@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Isotope Cart Backend Bundle for Contao Open Source CMS
- * Copyright (c) 2015-2024 Web ex Machina
+ * Copyright (c) 2015-2026 Web ex Machina
  *
  * @category ContaoBundle
  * @package  Web-Ex-Machina/contao-isotope-cart-backend-bundle
@@ -18,6 +18,7 @@ use Contao\CoreBundle\ContaoCoreBundle;
 use Contao\ManagerPlugin\Bundle\BundlePluginInterface;
 use Contao\ManagerPlugin\Bundle\Config\BundleConfig;
 use Contao\ManagerPlugin\Bundle\Parser\ParserInterface;
+use Isotope\CoreBundle\IsotopeBundle;
 use IsotopeCartBackendBundle\IsotopeCartBackendBundle;
 
 /**
@@ -27,18 +28,12 @@ use IsotopeCartBackendBundle\IsotopeCartBackendBundle;
  */
 class Plugin implements BundlePluginInterface
 {
-    /**
-     * {@inheritdoc}
-     */
-    public function getBundles(ParserInterface $parser)
+    public function getBundles(ParserInterface $parser): array
     {
         return [
             BundleConfig::create(IsotopeCartBackendBundle::class)
-                ->setLoadAfter([
-                    ContaoCoreBundle::class,
-                    'isotope',
-                    'isotope_rules', // otherwise our BE menu link gets wrongly placed
-                ])
+                // Load after Isotope, otherwise our BE menu link gets wrongly placed
+                ->setLoadAfter([ContaoCoreBundle::class, IsotopeBundle::class])
                 ->setReplace(['isotopecartbackend']),
         ];
     }

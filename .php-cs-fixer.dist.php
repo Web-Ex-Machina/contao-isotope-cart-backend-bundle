@@ -2,7 +2,7 @@
 
 $header = <<<EOF
 Isotope Cart Backend Bundle for Contao Open Source CMS
-Copyright (c) 2015-2024 Web ex Machina
+Copyright (c) 2015-2026 Web ex Machina
 
 @category ContaoBundle
 @package  Web-Ex-Machina/contao-isotope-cart-backend-bundle
@@ -19,9 +19,9 @@ $config = new PhpCsFixer\Config();
 return $config->setRules([
         '@Symfony' => true,
         '@Symfony:risky' => true,
-        '@PHP71Migration' => true,
-        '@PHP71Migration:risky' => true,
-        '@PHPUnit60Migration:risky' => true,
+        '@PHP83Migration' => true,
+        '@PHP82Migration:risky' => true,
+        '@PHPUnit100Migration:risky' => true,
         'align_multiline_comment' => true,
         'array_indentation' => true,
         'array_syntax' => ['syntax' => 'short'],

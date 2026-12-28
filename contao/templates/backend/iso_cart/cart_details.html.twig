@@ -1,0 +1,109 @@
+{% trans_default_domain 'contao_default' %}
+
+<div style="text-align: right;">
+    <a href="#" class="icbe-toggle" data-icbe-cart="{{ cart_id }}" title="{{ 'ICBE.BTN.showDetails'|trans }}">{{ backend_icon('visible.svg', 'ICBE.BTN.showDetails'|trans) }}</a>
+    <a href="#" class="icbe-toggle hidden" data-icbe-cart="{{ cart_id }}" title="{{ 'ICBE.BTN.hideDetails'|trans }}">{{ backend_icon('invisible.svg', 'ICBE.BTN.hideDetails'|trans) }}</a>
+</div>
+
+<div class="hidden" id="cart_details_{{ cart_id }}" data-icbe-colspan="{{ colspan }}" style="margin-bottom:1em;">
+    <table class="tl_listing">
+        <tr>
+            <td style="vertical-align: top; width:65%; border: 1px dashed gray; padding: 0.5em">
+                <h3>{{ 'ICBE.LBL.cartItems'|trans }}</h3>
+                <br>
+                {% if cart_items is empty %}
+                    <div class="tl_message">
+                        <p class="tl_error">{{ 'ICBE.LBL.cartEmpty'|trans }}</p>
+                    </div>
+                {% else %}
+                    <table class="tl_listing">
+                        <thead>
+                            <tr>
+                                <th class="tl_folder_tlist">{{ 'ICBE.LBL.sku'|trans }}</th>
+                                <th class="tl_folder_tlist">{{ 'ICBE.LBL.product'|trans }}</th>
+                                <th class="tl_folder_tlist">{{ 'ICBE.LBL.quantity'|trans }}</th>
+                                <th class="tl_folder_tlist">{{ 'ICBE.LBL.priceGross'|trans }}</th>
+                                <th class="tl_folder_tlist">{{ 'ICBE.LBL.priceNetto'|trans }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart_items %}
+                                <tr>
+                                    <td class="tl_file_list">{{ item.sku }}</td>
+                                    <td class="tl_file_list">{{ item.name }}</td>
+                                    <td class="tl_file_list">{{ item.qty }}</td>
+                                    <td class="tl_file_list">{{ item.price|raw }}</td>
+                                    <td class="tl_file_list">{{ item.tax_free_price|raw }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            </td>
+            <td style="vertical-align: top; border: 1px dashed gray; padding: 0.5em">
+                <h3>{{ 'ICBE.LBL.checkoutInfo'|trans }}</h3>
+                <br>
+                {% if billing_address is empty and shipping_address is empty and shipping_method is empty and payment_method is empty %}
+                    <div class="tl_message">
+                        <p class="tl_error">{{ 'ICBE.LBL.checkoutInfoNotAvailable'|trans }}</p>
+                    </div>
+                {% else %}
+                    {% for key, value in {billingAddress: billing_address, shippingAddress: shipping_address} %}
+                        {% if value %}
+                            <strong>{{ ('ICBE.LBL.' ~ key)|trans }}</strong><br>
+                            {{ value|raw }}<br><br>
+                        {% endif %}
+                    {% endfor %}
+                    {% for key, value in {shippingMethod: shipping_method, paymentMethod: payment_method} %}
+                        {% if value %}
+                            <strong>{{ ('ICBE.LBL.' ~ key)|trans }}</strong><br>
+                            {{ value }}<br><br>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+
+<script>
+    // Bound once on document, so it survives Turbo navigation and many rows
+    if (!window.icbeCartToggle) {
+        window.icbeCartToggle = true;
+
+        document.addEventListener('click', (e) => {
+            const toggle = e.target.closest('.icbe-toggle');
+
+            if (!toggle) {
+                return;
+            }
+
+            e.preventDefault();
+
+            const id = toggle.dataset.icbeCart;
+            const details = document.getElementById('cart_details_' + id);
+            let row = document.querySelector('tr[data-icbe-details="' + id + '"]');
+
+            // Move the details in a full width row below the cart row on first use
+            if (!row) {
+                const tr = toggle.closest('tr');
+                row = document.createElement('tr');
+                row.dataset.icbeDetails = id;
+                row.className = 'hidden';
+                row.style.backgroundColor = '#f9f9f9';
+
+                const td = document.createElement('td');
+                td.colSpan = details.dataset.icbeColspan;
+                td.className = 'tl_file_list';
+                td.appendChild(details);
+
+                row.append(document.createElement('td'), td);
+                tr.after(row);
+            }
+
+            document.querySelectorAll('.icbe-toggle[data-icbe-cart="' + id + '"]').forEach((el) => el.classList.toggle('hidden'));
+            row.classList.toggle('hidden');
+            details.classList.toggle('hidden');
+        });
+    }
+</script>

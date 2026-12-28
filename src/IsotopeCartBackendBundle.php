@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Isotope Cart Backend Bundle for Contao Open Source CMS
- * Copyright (c) 2015-2024 Web ex Machina
+ * Copyright (c) 2015-2026 Web ex Machina
  *
  * @category ContaoBundle
  * @package  Web-Ex-Machina/contao-isotope-cart-backend-bundle
@@ -14,13 +14,24 @@ declare(strict_types=1);
 
 namespace IsotopeCartBackendBundle;
 
-use Symfony\Component\HttpKernel\Bundle\Bundle;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
 /**
- * Configures the Factorielles bundle.
+ * Configures the Isotope Cart Backend bundle.
  *
  * @author Web ex Machina <https://www.webexmachina.fr>
  */
-class IsotopeCartBackendBundle extends Bundle
+class IsotopeCartBackendBundle extends AbstractBundle
 {
+    public function getPath(): string
+    {
+        return \dirname(__DIR__);
+    }
+
+    public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
+    {
+        $container->import('../config/services.yaml');
+    }
 }
