@@ -1,0 +1,15 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    IsotopeCartBackendBundle\:
+        resource: ../src/
+        exclude:
+            - ../src/ContaoManager/
+            - ../src/Event/
+            - ../src/IsotopeCartBackendBundle.php
+
+    # Public because the label callback is set at runtime by its own onload callback
+    IsotopeCartBackendBundle\EventListener\DataContainer\CartListListener:
+        public: true

@@ -51,10 +51,6 @@
         <source>Website surfing</source>
         <target>Website surfen</target>
       </trans-unit>
-      <trans-unit id="ICBE.LBL.cartStep.paying">
-        <source>Paying</source>
-        <target>Bezahlen</target>
-      </trans-unit>
       <trans-unit id="ICBE.LBL.cartStep.checkoutInfo">
         <source>Checkout info</source>
         <target>Checkout-Infos</target>
@@ -67,11 +63,23 @@
         <source>Shipment method selection</source>
         <target>Auswahl Versandart</target>
       </trans-unit>
-      <trans-unit id="ICBE.LBL.cartStep.addressFilling">
-        <source>Address filling</source>
-        <target>Adressangaben</target>
-      </trans-unit>
 
+      <trans-unit id="ICBE.LBL.billingAddress">
+        <source>Billing address</source>
+        <target>Rechnungsadresse</target>
+      </trans-unit>
+      <trans-unit id="ICBE.LBL.shippingAddress">
+        <source>Shipping address</source>
+        <target>Lieferadresse</target>
+      </trans-unit>
+      <trans-unit id="ICBE.LBL.shippingMethod">
+        <source>Shipping method</source>
+        <target>Versandart</target>
+      </trans-unit>
+      <trans-unit id="ICBE.LBL.paymentMethod">
+        <source>Payment method</source>
+        <target>Zahlungsart</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
